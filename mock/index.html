@@ -156,6 +156,16 @@
   .dir { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
   .dir.up { background: var(--up-soft); color: var(--up); }
   .dir.down { background: var(--down-soft); color: var(--down); }
+  .str { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; vertical-align: 2px; white-space: nowrap; }
+  .str.strong { background: var(--text); color: #fff; border: 1px solid var(--text); }
+  .str.soft { background: #fff; color: var(--sub); border: 1px dashed #9aa0aa; }
+  .quote { font-size: 13px; background: var(--bg); border-left: 3px solid var(--line); padding: 6px 10px; border-radius: 0 8px 8px 0; margin: 0 0 12px; color: #374151; }
+  .quote .ts { color: var(--brand); font-size: 11px; margin-left: 6px; white-space: nowrap; }
+  .dual { display: flex; gap: 16px; align-items: flex-end; }
+  .dual .sub-v { font-size: 18px; font-weight: 800; }
+  .legend { font-size: 12px; color: var(--sub); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 16px; }
+  .legend .str { margin: 0 4px; }
+  .muted { color: var(--sub); font-size: 12px; }
   .mkt { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--line); color: var(--sub); margin-left: 4px; vertical-align: 2px; white-space: nowrap; }
 
   .progress { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin-top: 6px; }
@@ -258,47 +268,47 @@
 const influencers = {
   takeru: { name: "株ノ森タケル", color: "#e4572e", initial: "タ", type: "YouTuber", subs: "48.2万人",
     bio: "元証券マンの株系YouTuber。日本の大型株と高配当株の解説が中心。毎朝7時に動画を配信。",
-    links: ["YouTube", "X @kabunomori_t"], verified: 64, hit: 41, avgRet: 4.8, vsIndex: 1.9,
+    links: ["YouTube", "X @kabunomori_t"], verified: 64, hit: 41, avgRet: 4.8, sVerified: 38, sHit: 28, vsIndex: 1.9,
     jp: 72, us: 48, period: "3か月が中心" },
   mina: { name: "米国株のミナ", color: "#2e86ab", initial: "ミ", type: "YouTuber", subs: "31.5万人",
     bio: "米国株、特にハイテク・半導体銘柄の分析を発信。決算解説が人気。",
-    links: ["YouTube", "X @beikoku_mina"], verified: 52, hit: 37, avgRet: 7.2, vsIndex: 3.4,
+    links: ["YouTube", "X @beikoku_mina"], verified: 52, hit: 37, avgRet: 7.2, sVerified: 40, sHit: 31, vsIndex: 3.4,
     jp: 0, us: 71, period: "1〜6か月" },
   saeki: { name: "アナリスト佐伯", color: "#6a4c93", initial: "佐", type: "金融アナリスト", subs: "X 12.8万フォロワー",
     bio: "独立系アナリスト。マクロ経済から個別銘柄まで幅広く分析。X での発信が中心。",
-    links: ["X @saeki_analyst", "note"], verified: 88, hit: 51, avgRet: 2.1, vsIndex: 0.4,
+    links: ["X @saeki_analyst", "note"], verified: 88, hit: 51, avgRet: 2.1, sVerified: 50, sHit: 33, vsIndex: 0.4,
     jp: 60, us: 54, period: "6か月〜1年" },
   tenbagger: { name: "テンバガー太郎", color: "#f2a541", initial: "テ", type: "YouTuber", subs: "22.0万人",
     bio: "小型の成長株でテンバガー（株価10倍）を狙う。強気の予想が多め。",
-    links: ["YouTube", "X @10bagger_taro"], verified: 45, hit: 17, avgRet: -6.3, vsIndex: -8.1,
+    links: ["YouTube", "X @10bagger_taro"], verified: 45, hit: 17, avgRet: -6.3, sVerified: 30, sHit: 9, vsIndex: -8.1,
     jp: 39, us: 33, period: "1か月が中心" },
   haito: { name: "配当ママ", color: "#43aa8b", initial: "配", type: "YouTuber", subs: "18.7万人",
     bio: "子育てしながら高配当株への長期投資を実践。初心者向けの解説が分かりやすいと評判。",
-    links: ["YouTube", "Instagram"], verified: 30, hit: 20, avgRet: 3.5, vsIndex: 0.8,
+    links: ["YouTube", "Instagram"], verified: 30, hit: 20, avgRet: 3.5, sVerified: 8, sHit: 6, vsIndex: 0.8,
     jp: 68, us: 62, period: "1年が中心" },
 };
 
 const predictions = [
-  { id: 1, who: "mina", stock: "NVIDIA", code: "NVDA", mkt: "US", dir: "up", src: "yt",
+  { id: 1, str: "strong", quote: "データセンター需要はまだ伸びる。NVIDIAは3か月で220ドルを目指すと見ています", ts: "8:42", who: "mina", stock: "NVIDIA", code: "NVDA", mkt: "US", dir: "up", src: "yt",
     title: "【決算速報】NVIDIAはまだ上がる？データセンター需要を徹底解説", date: "2026/12/16", ago: "3時間前",
     period: "3か月", base: "$182.40", target: "$220", now: "$184.10", ret: 0.9, status: "pending", elapsed: 2 },
-  { id: 2, who: "saeki", stock: "トヨタ自動車", code: "7203", mkt: "JP", dir: "down", src: "x",
+  { id: 2, str: "strong", who: "saeki", stock: "トヨタ自動車", code: "7203", mkt: "JP", dir: "down", src: "x",
     text: "トヨタ、為替の前提が楽観的すぎる。円高が進めば来期は下方修正のリスク。半年スパンでは弱気で見ています。",
     date: "2026/12/16", ago: "5時間前",
     period: "6か月", base: "¥2,985", target: "—", now: "¥2,962", ret: -0.8, status: "pending", elapsed: 1 },
-  { id: 3, who: "takeru", stock: "三菱UFJフィナンシャル・グループ", code: "8306", mkt: "JP", dir: "up", src: "yt",
+  { id: 3, str: "soft", quote: "銀行株は金利が上がる局面で注目しておきたいですね", ts: "5:10", who: "takeru", stock: "三菱UFJフィナンシャル・グループ", code: "8306", mkt: "JP", dir: "up", src: "yt",
     title: "金利上昇で銀行株はまだ買える！メガバンク3社を比較", date: "2026/12/15", ago: "1日前",
     period: "3か月", base: "¥2,140", target: "¥2,500", now: "¥2,171", ret: 1.4, status: "pending", elapsed: 3 },
-  { id: 4, who: "tenbagger", stock: "Tesla", code: "TSLA", mkt: "US", dir: "up", src: "yt",
+  { id: 4, str: "strong", quote: "1か月以内に株価2倍もありえる。強気です", ts: "12:03", who: "tenbagger", stock: "Tesla", code: "TSLA", mkt: "US", dir: "up", src: "yt",
     title: "テスラ、ロボタクシーで株価2倍もありえる理由", date: "2026/12/14", ago: "2日前",
     period: "1か月", base: "$412.00", target: "$800", now: "$398.50", ret: -3.3, status: "pending", elapsed: 10 },
-  { id: 5, who: "haito", stock: "ソニーグループ", code: "6758", mkt: "JP", dir: "up", src: "yt",
+  { id: 5, str: "soft", quote: "長く持つならソニーは個人的に気になっている銘柄です", ts: "3:27", who: "haito", stock: "ソニーグループ", code: "6758", mkt: "JP", dir: "up", src: "yt",
     title: "初心者さんにおすすめ！長く持てるソニー株の魅力", date: "2026/12/13", ago: "3日前",
     period: "1年", base: "¥3,520", target: "—", now: "¥3,588", ret: 1.9, status: "pending", elapsed: 1 },
-  { id: 6, who: "mina", stock: "Apple", code: "AAPL", mkt: "US", dir: "up", src: "yt",
+  { id: 6, str: "soft", quote: "AI機能で買い替えが進めば、Appleはじわじわ上がってもおかしくない", ts: "6:15", who: "mina", stock: "Apple", code: "AAPL", mkt: "US", dir: "up", src: "yt",
     title: "Apple株、AI機能で買い替え需要は来るのか", date: "2026/09/12", ago: "3か月前",
     period: "3か月", base: "$228.10", target: "$260", now: "$251.30", ret: 10.2, status: "hit", elapsed: 100 },
-  { id: 7, who: "tenbagger", stock: "レーザーテック", code: "6920", mkt: "JP", dir: "up", src: "x",
+  { id: 7, str: "strong", who: "tenbagger", stock: "レーザーテック", code: "6920", mkt: "JP", dir: "up", src: "x",
     text: "レーザーテック、ここが底。1か月で+30%は余裕で狙えると思ってます🚀",
     date: "2026/11/10", ago: "1か月前",
     period: "1か月", base: "¥18,450", target: "¥24,000", now: "¥16,920", ret: -8.3, status: "miss", elapsed: 100 },
@@ -306,14 +316,14 @@ const predictions = [
 
 const myHistory = {
   mina: [
-    { date: "2026/12/16", stock: "NVIDIA", code: "NVDA", mkt: "US", dir: "up", period: "3か月", ret: 0.9, idx: 0.3, status: "pending" },
-    { date: "2026/11/28", stock: "Broadcom", code: "AVGO", mkt: "US", dir: "up", period: "1か月", ret: 6.4, idx: 1.2, status: "pending" },
-    { date: "2026/10/20", stock: "Intel", code: "INTC", mkt: "US", dir: "down", period: "1か月", ret: -7.8, idx: 2.1, status: "hit" },
-    { date: "2026/09/12", stock: "Apple", code: "AAPL", mkt: "US", dir: "up", period: "3か月", ret: 10.2, idx: 4.6, status: "hit" },
-    { date: "2026/08/30", stock: "Microsoft", code: "MSFT", mkt: "US", dir: "up", period: "3か月", ret: -2.4, idx: 3.9, status: "miss" },
-    { date: "2026/08/05", stock: "AMD", code: "AMD", mkt: "US", dir: "up", period: "1か月", ret: 12.1, idx: 1.5, status: "hit" },
-    { date: "2026/07/18", stock: "Amazon", code: "AMZN", mkt: "US", dir: "up", period: "6か月", ret: 8.7, idx: 5.2, status: "hit" },
-    { date: "2026/06/22", stock: "Netflix", code: "NFLX", mkt: "US", dir: "down", period: "3か月", ret: 4.3, idx: 3.0, status: "miss" },
+    { date: "2026/12/16", stock: "NVIDIA", code: "NVDA", mkt: "US", str: "strong", dir: "up", period: "3か月", ret: 0.9, idx: 0.3, status: "pending" },
+    { date: "2026/11/28", stock: "Broadcom", code: "AVGO", mkt: "US", str: "soft", dir: "up", period: "1か月", ret: 6.4, idx: 1.2, status: "pending" },
+    { date: "2026/10/20", stock: "Intel", code: "INTC", mkt: "US", str: "strong", dir: "down", period: "1か月", ret: -7.8, idx: 2.1, status: "hit" },
+    { date: "2026/09/12", stock: "Apple", code: "AAPL", mkt: "US", str: "soft", dir: "up", period: "3か月", ret: 10.2, idx: 4.6, status: "hit" },
+    { date: "2026/08/30", stock: "Microsoft", code: "MSFT", mkt: "US", str: "strong", dir: "up", period: "3か月", ret: -2.4, idx: 3.9, status: "miss" },
+    { date: "2026/08/05", stock: "AMD", code: "AMD", mkt: "US", str: "strong", dir: "up", period: "1か月", ret: 12.1, idx: 1.5, status: "hit" },
+    { date: "2026/07/18", stock: "Amazon", code: "AMZN", mkt: "US", str: "soft", dir: "up", period: "6か月", ret: 8.7, idx: 5.2, status: "hit" },
+    { date: "2026/06/22", stock: "Netflix", code: "NFLX", mkt: "US", str: "strong", dir: "down", period: "3か月", ret: 4.3, idx: 3.0, status: "miss" },
   ],
 };
 
@@ -323,6 +333,11 @@ const fmtRet = (v) => `<span class="${v >= 0 ? "pos" : "neg"}">${v >= 0 ? "+" : 
 const dirLabel = (d) => d === "up" ? "上昇" : "下落";
 const dirTag = (d) => `<span class="dir ${d}">${d === "up" ? "↑ 上昇" : "↓ 下落"}</span>`;
 const mktTag = (m) => `<span class="mkt">${m === "JP" ? "日本株" : "米国株"}</span>`;
+const strTag = (t) => t === "strong"
+  ? `<span class="str strong" title="「上がる」「下がる」と言い切った予想">言い切り</span>`
+  : `<span class="str soft" title="「注目している」「気になる」など、ゆるめの発言">ゆるめ</span>`;
+const sRate = (p) => Math.round((p.sHit / p.sVerified) * 100);
+const MIN_VERIFIED = 10;
 const statusTag = (s) => ({
   hit: `<span class="status hit">✓ 的中</span>`,
   miss: `<span class="status miss">✕ 外れ</span>`,
@@ -357,17 +372,18 @@ function predCard(pr) {
       <a href="#/influencer/${pr.who}">${avatar(inf)}</a>
       <div class="pred-who"><a href="#/influencer/${pr.who}"><b>${inf.name}</b></a>
         <div class="meta">${inf.type} ・ ${pr.ago}</div></div>
-      <span class="rate-pill">的中率 ${rate(inf)}%</span>
+      <span class="rate-pill" title="全体の的中率 / 言い切りだけの的中率">的中率 ${rate(inf)}% ・ 言い切り ${sRate(inf)}%</span>
     </div>
     <h2 class="pred-title">
       <a href="#/influencer/${pr.who}">${inf.name}</a> が
       <u>${pr.stock}（${pr.code}）</u>${mktTag(pr.mkt)} について
-      <span class="dir-${pr.dir}">${dirLabel(pr.dir)}</span>を予想
+      <span class="dir-${pr.dir}">${dirLabel(pr.dir)}</span>を予想 ${strTag(pr.str)}
     </h2>
+    ${pr.quote ? `<p class="quote">「${pr.quote}」<span class="ts">▶ ${pr.ts} から再生</span></p>` : ""}
     <div class="pred-body">
       ${embedHtml(pr, inf)}
       <div class="facts">
-        <div class="fact"><div class="k">予想</div><div class="v">${dirTag(pr.dir)}</div></div>
+        <div class="fact"><div class="k">予想</div><div class="v">${dirTag(pr.dir)} ${strTag(pr.str)}</div></div>
         <div class="fact"><div class="k">検証ステータス</div><div class="v">${statusTag(pr.status)}</div></div>
         <div class="fact"><div class="k">予想時の株価</div><div class="v">${pr.base}</div></div>
         <div class="fact"><div class="k">${pr.status === "pending" ? "現在の株価" : "期間終了時の株価"}</div><div class="v">${pr.now}</div></div>
@@ -413,13 +429,14 @@ function sidebar() {
 }
 
 /* ===================== ページ ===================== */
-const state = { mkt: "all", dir: "all", status: "all" };
+const state = { mkt: "all", dir: "all", status: "all", str: "all", basis: "all" };
 
 function topPage() {
   const list = predictions.filter((p) =>
     (state.mkt === "all" || p.mkt === state.mkt) &&
     (state.dir === "all" || p.dir === state.dir) &&
-    (state.status === "all" || p.status === state.status));
+    (state.status === "all" || p.status === state.status) &&
+    (state.str === "all" || p.str === state.str));
   const chip = (key, val, label) =>
     `<button class="chip ${state[key] === val ? "on" : ""}" onclick="setFilter('${key}','${val}')">${label}</button>`;
   const cards = list.map((p, i) => predCard(p) + (i === 1 ? `<div class="ad feed">広告枠（フィードの途中）</div>` : "")).join("");
@@ -432,6 +449,8 @@ function topPage() {
       ${chip("dir", "all", "上昇・下落")}${chip("dir", "up", "↑ 上昇予想")}${chip("dir", "down", "↓ 下落予想")}
       <span class="filter-sep"></span>
       ${chip("status", "all", "全ステータス")}${chip("status", "pending", "検証中")}${chip("status", "hit", "的中")}${chip("status", "miss", "外れ")}
+      <span class="filter-sep"></span>
+      ${chip("str", "all", "強さ：すべて")}${chip("str", "strong", "言い切り")}${chip("str", "soft", "ゆるめ")}
     </div>
     ${cards || `<div class="card" style="padding:40px;text-align:center;color:var(--sub)">条件に合う予想はありません</div>`}
     ${disclaimer()}
@@ -446,7 +465,7 @@ function influencerPage(id) {
   const row = (h) => `<tr>
     <td>${h.date}</td>
     <td><b>${h.stock}</b> <span style="color:var(--sub)">${h.code}</span>${mktTag(h.mkt)}</td>
-    <td>${dirTag(h.dir)}</td><td>${h.period}</td>
+    <td>${dirTag(h.dir)} ${strTag(h.str)}</td><td>${h.period}</td>
     <td>${fmtRet(h.ret)}</td><td>${fmtRet(h.idx)}</td>
     <td>${statusTag(h.status)}</td></tr>`;
   return `<div class="card profile">
@@ -463,7 +482,11 @@ function influencerPage(id) {
     <div class="stats">
       <div class="card stat">
         <div class="ring" style="background:conic-gradient(var(--hit) ${r}%, var(--line) 0)"><div>${r}%</div></div>
-        <div class="k">的中率</div><div class="v">${r}%</div><div class="s">${p.hit}勝 ${p.verified - p.hit}敗</div>
+        <div class="k">的中率（すべての予想）</div><div class="v">${r}%</div><div class="s">${p.hit}勝 ${p.verified - p.hit}敗</div>
+        <div class="dual" style="margin-top:8px;border-top:1px solid var(--line);padding-top:8px">
+          <div><div class="k">${strTag("strong")} だけ</div><div class="sub-v">${sRate(p)}%</div><div class="s">${p.sHit}勝 ${p.sVerified - p.sHit}敗</div></div>
+          <div><div class="k">${strTag("soft")} だけ</div><div class="sub-v">${Math.round(((p.hit - p.sHit) / (p.verified - p.sVerified)) * 100)}%</div><div class="s">${p.hit - p.sHit}勝 ${p.verified - p.sVerified - (p.hit - p.sHit)}敗</div></div>
+        </div>
       </div>
       <div class="card stat"><div class="k">検証済みの予想</div><div class="v">${p.verified}件</div><div class="s">ほかに検証中 6件</div></div>
       <div class="card stat"><div class="k">平均騰落率（予想どおりに売買した場合）</div><div class="v">${fmtRet(p.avgRet)}</div><div class="s">1予想あたり</div></div>
@@ -493,10 +516,21 @@ function influencerPage(id) {
 }
 
 function rankingPage() {
-  const rows = Object.entries(influencers).sort((a, b) => rate(b[1]) - rate(a[1]));
+  const strongOnly = state.basis === "strong";
+  const v = (p) => strongOnly ? p.sVerified : p.verified;
+  const r = (p) => strongOnly ? sRate(p) : rate(p);
+  const all = Object.entries(influencers);
+  const rows = all.filter(([, p]) => v(p) >= MIN_VERIFIED).sort((a, b) => r(b[1]) - r(a[1]));
+  const excluded = all.filter(([, p]) => v(p) < MIN_VERIFIED);
+  const basisChip = (val, label) =>
+    `<button class="chip ${state.basis === val ? "on" : ""}" onclick="setFilter('basis','${val}')">${label}</button>`;
   return `<h1>的中率ランキング</h1>
-    <p class="lead">検証済みの予想が10件以上あるインフルエンサーだけを対象にしています（2026年12月17日時点）。</p>
+    <p class="lead">検証済みの予想が${MIN_VERIFIED}件以上あるインフルエンサーだけを対象にしています（2026年12月17日時点）。</p>
+    <div class="legend">予想の強さ：${strTag("strong")}「上がる」「下がる」と言い切った予想　${strTag("soft")}「注目している」「気になる」など、ゆるめの発言<br>
+      「言い切りだけ」に切り替えると、はっきり予想したときの実力を比べられます。</div>
     <div class="filters">
+      ${basisChip("all", "すべての予想で集計")}${basisChip("strong", "言い切りだけで集計")}
+      <span class="filter-sep"></span>
       <button class="chip on">的中率順</button><button class="chip">平均騰落率順</button><button class="chip">予想件数順</button>
       <span class="filter-sep"></span>
       <button class="chip on">すべて</button><button class="chip">日本株</button><button class="chip">米国株</button>
@@ -505,16 +539,18 @@ function rankingPage() {
     </div>
     <div class="card table-wrap">
       <table class="rank-table">
-        <thead><tr><th>順位</th><th>インフルエンサー</th><th>的中率</th><th>検証済み</th><th>平均騰落率</th><th>市場平均との差</th><th></th></tr></thead>
+        <thead><tr><th>順位</th><th>インフルエンサー</th><th>的中率${strongOnly ? "（言い切り）" : ""}</th><th>${strongOnly ? "すべての予想での的中率" : "言い切りだけの的中率"}</th><th>検証済み</th><th>平均騰落率</th><th>市場平均との差</th><th></th></tr></thead>
         <tbody>${rows.map(([id, p], i) => `<tr>
           <td class="no medal-${i + 1}">${i + 1}</td>
           <td><a class="who" href="#/influencer/${id}">${avatar(p)}<div><b>${p.name}</b><div style="font-size:11px;color:var(--sub)">${p.type}</div></div></a></td>
-          <td><b style="font-size:16px">${rate(p)}%</b><div class="bar" style="width:100px;margin-top:4px"><span style="width:${rate(p)}%"></span></div></td>
-          <td>${p.verified}件</td><td>${fmtRet(p.avgRet)}</td><td>${fmtRet(p.vsIndex)}</td>
+          <td><b style="font-size:16px">${r(p)}%</b><div class="bar" style="width:100px;margin-top:4px"><span style="width:${r(p)}%"></span></div></td>
+          <td>${strongOnly ? rate(p) : sRate(p)}%</td>
+          <td>${v(p)}件${strongOnly ? "" : `<div class="muted">うち言い切り ${p.sVerified}件</div>`}</td><td>${fmtRet(p.avgRet)}</td><td>${fmtRet(p.vsIndex)}</td>
           <td><a class="btn btn-ghost" href="#/influencer/${id}">詳しく見る</a></td></tr>`).join("")}</tbody>
       </table>
     </div>
-    <p class="note">※ 判定のしかた：予想の期間が終わった時点の終値が、予想時の株価より予想どおりの方向に動いていれば「的中」と判定します。期間の指定がない予想は3か月として扱います。<a href="#" style="color:var(--brand)">判定ルールの詳細</a></p>
+    ${excluded.length ? `<p class="note">件数が足りないため対象外：${excluded.map(([id, p]) => `<a href="#/influencer/${id}" style="color:var(--brand)">${p.name}</a>（${v(p)}件）`).join("、")}</p>` : ""}
+    <p class="note">※ 判定のしかた：予想の期間が終わった時点の終値が、予想時の株価より予想どおりの方向に動いていれば「的中」と判定します。期間の指定がない予想は3か月として扱います。「注目している」などのゆるめの発言も、予想として数えます。<a href="#" style="color:var(--brand)">判定ルールの詳細</a></p>
     ${disclaimer()}`;
 }
 
